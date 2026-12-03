@@ -1,17 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import {
   CalendarDays,
   CheckCircle2,
   Clock,
   CreditCard,
-  LayoutDashboard,
   MapPin,
   Star,
   UserCheck,
   Users,
-  Wrench,
 } from "lucide-react";
 
 type MockupType =
@@ -29,10 +28,68 @@ type MockupType =
  * Inspired by Jobber's layered UI-over-surface hero aesthetic using FlowOps's real tokens.
  */
 export function HeroLayeredComposition() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), {
+    stiffness: 180,
+    damping: 24,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
+    stiffness: 180,
+    damping: 24,
+  });
+
+  const cardTopX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 180,
+    damping: 24,
+  });
+  const cardTopY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-8, 8]), {
+    stiffness: 180,
+    damping: 24,
+  });
+
+  const cardBottomX = useSpring(useTransform(mouseX, [-0.5, 0.5], [10, -10]), {
+    stiffness: 180,
+    damping: 24,
+  });
+  const cardBottomY = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), {
+    stiffness: 180,
+    damping: 24,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReduced || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
-    <div className="relative lg:pl-4 pb-8 sm:pb-10">
-      {/* Main Editorial Documentary Photo */}
-      <div className="relative rounded-3xl overflow-hidden border border-sand-dark shadow-[0_28px_70px_rgba(18,30,49,0.16)] aspect-[4/3] bg-navy-deep">
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ perspective: prefersReduced ? undefined : 1200 }}
+      className="relative lg:pl-4 pb-8 sm:pb-10"
+    >
+      {/* 3D Tilted Editorial Documentary Photo Stage */}
+      <motion.div
+        style={
+          prefersReduced
+            ? undefined
+            : { rotateX, rotateY, transformStyle: "preserve-3d" }
+        }
+        className="relative rounded-3xl overflow-hidden border border-sand-dark shadow-[0_28px_70px_rgba(18,30,49,0.16)] aspect-[4/3] bg-navy-deep"
+      >
         <img
           src="/images/marketing/contractor-team.jpg"
           alt="Field service team coordinators reviewing job details on a tablet on-site"
@@ -53,10 +110,13 @@ export function HeroLayeredComposition() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Floating UI Card 1 — Top Right Overlapping Booking */}
-      <div className="hidden sm:block sm:absolute -top-5 -right-3 w-72 rounded-2xl border border-border bg-white p-4 shadow-[0_20px_50px_rgba(18,30,49,0.16)]">
+      {/* Floating UI Card 1 — Top Right Overlapping Booking with Parallax Depth */}
+      <motion.div
+        style={prefersReduced ? undefined : { x: cardTopX, y: cardTopY }}
+        className="hidden sm:block sm:absolute -top-5 -right-3 w-72 rounded-2xl border border-border bg-white p-4 shadow-[0_20px_50px_rgba(18,30,49,0.16)]"
+      >
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold uppercase tracking-wider text-cobalt">
             Booking #BK-104
@@ -76,10 +136,13 @@ export function HeroLayeredComposition() {
           <span className="text-slate">Assigned: <strong className="text-ink">Bilal Ahmed</strong></span>
           <span className="font-bold text-ink tabular-nums">120 min</span>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Floating UI Card 2 — Bottom Left Overlapping Payment & Rating */}
-      <div className="mt-4 sm:mt-0 sm:absolute -bottom-2 -left-4 w-full sm:w-68 rounded-2xl border border-border bg-white p-4 shadow-[0_20px_50px_rgba(18,30,49,0.16)]">
+      {/* Floating UI Card 2 — Bottom Left Overlapping Payment & Rating with Counter-Parallax */}
+      <motion.div
+        style={prefersReduced ? undefined : { x: cardBottomX, y: cardBottomY }}
+        className="mt-4 sm:mt-0 sm:absolute -bottom-2 -left-4 w-full sm:w-68 rounded-2xl border border-border bg-white p-4 shadow-[0_20px_50px_rgba(18,30,49,0.16)]"
+      >
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold uppercase tracking-wider text-emerald">
             Payment Settled
@@ -97,7 +160,7 @@ export function HeroLayeredComposition() {
             5.0 Customer Review
           </span>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

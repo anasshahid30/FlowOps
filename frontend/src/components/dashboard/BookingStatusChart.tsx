@@ -4,8 +4,14 @@ import React from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { bookingStatusData } from "@/data/mock-data";
 
-export default function BookingStatusChart() {
-  const total = bookingStatusData.reduce((sum, d) => sum + d.value, 0);
+export default function BookingStatusChart({
+  liveBreakdown,
+}: {
+  liveBreakdown?: { name: string; value: number; color: string }[];
+}) {
+  const chartData =
+    liveBreakdown && liveBreakdown.length > 0 ? liveBreakdown : bookingStatusData;
+  const total = chartData.reduce((sum, d) => sum + d.value, 0);
 
   return (
     <div className="bg-surface rounded-[var(--radius-lg)] border border-border p-5 md:p-6 h-full flex flex-col">
@@ -25,7 +31,7 @@ export default function BookingStatusChart() {
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
-                data={bookingStatusData}
+                data={chartData}
                 cx="50%"
                 cy="50%"
                 innerRadius={55}
@@ -35,7 +41,7 @@ export default function BookingStatusChart() {
                 startAngle={90}
                 endAngle={-270}
               >
-                {bookingStatusData.map((entry, index) => (
+                {chartData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
                 ))}
               </Pie>
@@ -56,7 +62,7 @@ export default function BookingStatusChart() {
 
       {/* Legend */}
       <div className="mt-4 space-y-2.5">
-        {bookingStatusData.map((item) => (
+        {chartData.map((item) => (
           <div key={item.name} className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <span

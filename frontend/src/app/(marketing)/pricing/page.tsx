@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
-import { PRICING_COMPARISON, PRICING_TIERS } from "@/data/marketing/pricing-data";
+import { PRICING_COMPARISON } from "@/data/marketing/pricing-data";
+import { GENERAL_FAQS } from "@/data/marketing/resources-data";
 import { Breadcrumbs } from "@/components/marketing/Breadcrumbs";
+import { PricingConfigurator } from "@/components/marketing/PricingConfigurator";
+import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import { CtaSection } from "@/components/marketing/CtaSection";
 
 export const metadata: Metadata = {
   title: "Pricing — FlowOps Plans & Feature Comparison",
   description:
-    "Explore FlowOps Starter, Growth, Business, and Enterprise plan structures with transparent live vs. planned feature availability.",
+    "Compare FlowOps Starter, Growth, Business, and Enterprise plan structures with interactive team-size recommendations and live vs. planned capability tracking.",
 };
 
 export default function PricingPage() {
@@ -18,93 +19,33 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs items={[{ label: "Pricing" }]} />
           <div className="max-w-3xl">
-            <span className="text-[12px] font-bold uppercase tracking-wider text-indigo">
-              Plans & Packaging
+            <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-cobalt">
+              Plans &amp; Packaging
             </span>
             <h1
               className="text-4xl sm:text-5xl font-extrabold text-ink mt-2 tracking-tight"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Structured plans designed for every stage of service growth.
+              Structured plans built for every stage of service growth.
             </h1>
             <p className="text-[16.5px] text-slate mt-4 leading-relaxed">
-              Commercial subscription pricing is currently in early-access configuration. Request
-              early access or book a demo to review the live workspace and discuss rollout needs.
+              Commercial subscription pricing is currently in early-access configuration.
+              Select your team size below to preview the recommended tier and inspect
+              Live vs. Planned capabilities.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-ivory">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-cream">
         <div className="max-w-7xl mx-auto space-y-16">
-          {/* Tier Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PRICING_TIERS.map((tier) => (
-              <div
-                key={tier.id}
-                className={`p-7 rounded-[var(--radius-xl)] border flex flex-col justify-between ${
-                  tier.recommended
-                    ? "bg-ink text-white border-ink shadow-[var(--shadow-modal)]"
-                    : "bg-white text-ink border-border shadow-[var(--shadow-card)]"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-[20px] font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-                      {tier.name}
-                    </h2>
-                    {tier.recommended && (
-                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo text-white">
-                        Popular Fit
-                      </span>
-                    )}
-                  </div>
-                  <p
-                    className={`text-[13.5px] mt-2 leading-relaxed ${
-                      tier.recommended ? "text-slate-light" : "text-slate"
-                    }`}
-                  >
-                    {tier.tagline}
-                  </p>
-                  <div className="mt-6 pb-6 border-b border-current/10">
-                    <div className="text-2xl font-extrabold">{tier.priceLabel}</div>
-                    <div
-                      className={`text-[12px] mt-1 ${
-                        tier.recommended ? "text-slate-light" : "text-slate"
-                      }`}
-                    >
-                      {tier.priceSubtext}
-                    </div>
-                  </div>
-                  <ul className="mt-6 space-y-3 text-[13.5px]">
-                    {tier.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald mt-0.5 flex-shrink-0" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href={tier.ctaHref}
-                  className={`mt-8 w-full py-2.5 rounded-[var(--radius-md)] text-center font-semibold text-[14px] transition-colors ${
-                    tier.recommended
-                      ? "bg-indigo hover:bg-periwinkle text-white"
-                      : "bg-ivory hover:bg-lavender text-ink border border-border"
-                  }`}
-                >
-                  {tier.ctaLabel}
-                </Link>
-              </div>
-            ))}
-          </div>
+          <PricingConfigurator />
 
           {/* Feature Comparison Table */}
-          <div className="rounded-[var(--radius-xl)] bg-white border border-border overflow-hidden shadow-[var(--shadow-card)]">
-            <div className="p-6 border-b border-border">
+          <div className="rounded-3xl bg-white border border-border overflow-hidden shadow-[var(--shadow-card)]">
+            <div className="p-6 sm:p-8 border-b border-border">
               <h2 className="text-2xl font-bold text-ink" style={{ fontFamily: "var(--font-heading)" }}>
-                Plan & Capability Comparison
+                Plan &amp; Capability Comparison
               </h2>
               <p className="text-[13.5px] text-slate mt-1">
                 Live capabilities operate today against MySQL; Planned items indicate upcoming SaaS roadmap capabilities.
@@ -113,7 +54,7 @@ export default function PricingPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[14px]">
                 <thead>
-                  <tr className="bg-ivory border-b border-border text-[12px] uppercase tracking-wider text-slate">
+                  <tr className="bg-sand/60 border-b border-border text-[12px] uppercase tracking-wider text-slate">
                     <th className="py-3.5 px-5 font-bold">Capability</th>
                     <th className="py-3.5 px-4 font-bold">Status</th>
                     <th className="py-3.5 px-4 font-bold">Starter</th>
@@ -124,7 +65,7 @@ export default function PricingPage() {
                 </thead>
                 <tbody className="divide-y divide-border-light">
                   {PRICING_COMPARISON.map((row) => (
-                    <tr key={row.feature} className="hover:bg-ivory/40">
+                    <tr key={row.feature} className="hover:bg-cream/60">
                       <td className="py-3.5 px-5 font-medium text-ink">
                         <div>{row.feature}</div>
                         <div className="text-[11.5px] text-slate">{row.category}</div>
@@ -149,6 +90,13 @@ export default function PricingPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-bold text-ink mb-6" style={{ fontFamily: "var(--font-heading)" }}>
+              Pricing &amp; Rollout FAQs
+            </h2>
+            <FaqAccordion items={GENERAL_FAQS.slice(4)} />
           </div>
         </div>
       </section>

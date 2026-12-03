@@ -57,9 +57,16 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   );
 }
 
-export default function RevenueChart() {
+export default function RevenueChart({
+  liveMonthlyData,
+}: {
+  liveMonthlyData?: { month: string; revenue: number }[];
+}) {
   const [period, setPeriod] = useState<Period>("12m");
-  const data = periodDatasets[period];
+  const data =
+    period === "12m" && liveMonthlyData && liveMonthlyData.length > 0
+      ? liveMonthlyData
+      : periodDatasets[period];
 
   return (
     <div className="bg-surface rounded-[var(--radius-lg)] border border-border p-5 md:p-6">
