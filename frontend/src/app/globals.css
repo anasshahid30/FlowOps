@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FlowOps Design System — Tailwind v4 Theme & Custom Properties
+   ============================================================ */
+
+@theme inline {
+  /* ---- Brand Colors ---- */
+  --color-ink: #17243A;
+  --color-ink-light: #1E2D45;
+  --color-ink-hover: #253550;
+  --color-indigo: #4D47C8;
+  --color-indigo-hover: #3F3AB5;
+  --color-periwinkle: #7875ED;
+  --color-periwinkle-light: #A8A4FA;
+  --color-ivory: #FAF9F6;
+  --color-cream: #FAF7F0;
+  --color-sand: #F1ECE1;
+  --color-sand-dark: #E5DEC9;
+  --color-cobalt: #2B4BF2;
+  --color-cobalt-hover: #1E3AD8;
+  --color-marigold: #F4A62A;
+  --color-navy-deep: #121E31;
+  --color-surface: #FFFFFF;
+
+  /* ---- Supporting Colors ---- */
+  --color-lavender: #EEEDFF;
+  --color-slate: #68748A;
+  --color-slate-light: #8D96A8;
+  --color-border: #E7E8EE;
+  --color-border-light: #F0F0F5;
+  --color-emerald: #169B77;
+  --color-emerald-bg: #EEFBF5;
+  --color-amber: #E9A23B;
+  --color-amber-bg: #FDF6E9;
+  --color-coral: #E87972;
+  --color-coral-bg: #FEF0EF;
+  --color-indigo-bg: #F0EFFF;
+
+  /* ---- Typography ---- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* ---- Shadows ---- */
+  --shadow-card: 0 1px 3px rgba(23, 36, 58, 0.04), 0 1px 2px rgba(23, 36, 58, 0.02);
+  --shadow-card-hover: 0 4px 12px rgba(23, 36, 58, 0.07), 0 1px 3px rgba(23, 36, 58, 0.04);
+  --shadow-dropdown: 0 8px 24px rgba(23, 36, 58, 0.1), 0 2px 8px rgba(23, 36, 58, 0.04);
+  --shadow-modal: 0 20px 60px rgba(23, 36, 58, 0.15), 0 4px 16px rgba(23, 36, 58, 0.08);
+
+  /* ---- Radii ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* ---- Sidebar ---- */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 72px;
+  --header-height: 64px;
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-light);
+}
+
+/* ============================================================
+   Focus Styles
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--color-periwinkle);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Reduced Motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Tabular Numbers for financial data
+   ============================================================ */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Recharts Customization
+   ============================================================ */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--color-border-light);
+}
+
+.recharts-text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--color-slate);
+}
+
+/* ============================================================
+   Custom Gradient Background
+   ============================================================ */
+.flowops-gradient {
+  background: linear-gradient(120deg, #4D47C8 0%, #7875ED 55%, #A8A4FA 100%);
+}
+
+/* ============================================================
+   Sidebar transitions
+   ============================================================ */
+.sidebar-transition {
+  transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-transition {
+  transition: margin-left 250ms cubic-bezier(0.4, 0, 0.2, 1),
+              padding-left 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
